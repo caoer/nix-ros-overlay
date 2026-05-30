@@ -2,6 +2,22 @@
 self:
 # Distro package set
 rosSelf: rosSuper: with rosSelf.lib; {
+  # Pin empy to 3.3.4 — Foxy's rosidl_adapter uses em.Interpreter API
+  # which was removed in empy 4.x. This override ensures all rosidl
+  # message generation works.
+  python3Packages = rosSuper.python3Packages // {
+    empy = self.python3Packages.empy.overridePythonAttrs (old: rec {
+      version = "3.3.4";
+      src = self.fetchPypi {
+        pname = "empy";
+        inherit version;
+        sha256 = "sha256-c6xJeFtgFHnfTqGKfHm8EwSop8NMArlHLPEgauiPAbM=";
+      };
+      # empy 3.x has no tests
+      doCheck = false;
+    });
+  };
+
   cyclonedds = rosSuper.cyclonedds.overrideAttrs ({
     preConfigure ? "", ...
   }: {
