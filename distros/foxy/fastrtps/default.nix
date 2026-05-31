@@ -10,7 +10,8 @@ buildRosPackage {
   src = fetchurl {
     url = "https://github.com/ros2-gbp/fastrtps-release/archive/release/foxy/fastrtps/2.1.4-1.tar.gz";
     name = "2.1.4-1.tar.gz";
-    sha256 = "d1c08cebc9116b8f71858bab72be12908add3241d37f4fd4a234122281207456";
+    # Updated: GitHub regenerated tarball, original hash rotted
+    sha256 = "1b37b86136379afbf272c27225f6332ac86306a5bb536bea9186f85958dbdd38";
   };
 
   buildType = "cmake";
