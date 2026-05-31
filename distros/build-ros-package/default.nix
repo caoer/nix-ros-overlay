@@ -21,8 +21,10 @@ else stdenv.mkDerivation) (args // {
   inherit doCheck dontWrapQtApps;
 
   # Disable warnings that cause "Log limit exceeded" errors on Hydra in lots of
-  # packages that use Eigen
-  CXXFLAGS = CXXFLAGS + "-Wno-deprecated-declarations -Wno-deprecated-copy";
+  # packages that use Eigen.
+  # GCC 13+ no longer transitively includes <cstdint>/<stdexcept> from other
+  # standard headers. Old Foxy code relies on these transitive includes.
+  CXXFLAGS = CXXFLAGS + "-Wno-deprecated-declarations -Wno-deprecated-copy -include cstdint -include cstddef -include stdexcept";
 
   passthru = passthru // {
     rosPackage = true;

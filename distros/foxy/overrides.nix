@@ -18,6 +18,15 @@ rosSelf: rosSuper: with rosSelf.lib; {
     });
   };
 
+  # GCC 13+ <cstdint> fix for fastrtps (cmake buildType, not ament_cmake,
+  # so buildRosPackage's global CXXFLAGS don't apply the same way).
+  # Also has sqlite3.c (C) — CXXFLAGS is C++-only, safe.
+  fastrtps = rosSuper.fastrtps.overrideAttrs (old: {
+    preConfigure = (old.preConfigure or "") + ''
+      export CXXFLAGS="''${CXXFLAGS:-} -include cstdint"
+    '';
+  });
+
   cyclonedds = rosSuper.cyclonedds.overrideAttrs ({
     preConfigure ? "", ...
   }: {
